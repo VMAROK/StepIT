@@ -34,6 +34,7 @@ button:disabled{opacity:.4;cursor:default}
 .main{background:var(--ink);color:#0b0c0c;border-color:var(--ink);font-weight:600}
 .quiet{background:none;border-color:transparent;color:var(--dim);padding-inline:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>.row{flex-wrap:nowrap}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:16px}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .chips button{flex:none}
@@ -133,7 +134,7 @@ footer{border-top:1px solid var(--line);padding-block:22px}
  <div class="blk"><h2 id="ythead">Learn it from a real dancer</h2><form class="imp" id="yt"><input id="yturl" type="url" placeholder="Paste a YouTube link" aria-label="YouTube link" required><button class="main">Import tutorial</button></form><p id="yterr" class="small" style="color:var(--bad);margin:8px 0" role="status"></p><div class="lst" id="ytlist"></div></div>
 </section>
 <section id="v-sing" hidden>
- <div class="top"><h1>Sing a note</h1><div class="row"><label for="voice" class="dim">My voice</label><select id="voice"><option value="48">Low</option><option value="53">Middle</option><option value="60">High</option></select></div></div>
+ <div class="top"><h1>Sing a note</h1><div class="row"><span class="row"><label for="inst" class="dim">Sound</label><select id="inst"><option value="piano">Grand piano</option><option value="sine">Sine wave</option></select></span><span class="row"><label for="voice" class="dim">My voice</label><select id="voice"><option value="48">Low</option><option value="53">Middle</option><option value="60">High</option></select></span></div></div>
  <div class="sing"><div class="panel"><div class="class" id="class"></div>
   <div class="read"><div class="note" id="note">C</div><div><div class="gauge" aria-hidden="true"><i id="ndl"></i></div><div class="gl"><span>Flat</span><span>In tune</span><span>Sharp</span></div><p id="cents" role="status"></p></div></div>
   <div class="lane"><canvas id="lane" aria-label="Your pitch over time"></canvas></div><div class="keys" id="keys" aria-label="Piano"></div></div>
@@ -302,8 +303,8 @@ const SAL='https://tonejs.github.io/audio/salamander/',SB={};let sLoad=null;
 function loadSal(){if(sLoad)return sLoad;const a=ac(),nm={0:'C',3:'Ds',6:'Fs',9:'A'};const roots=[];for(let r=33;r<=99;r+=3)roots.push(r);
 sLoad=Promise.all(roots.map(async r=>{try{const res=await fetch(SAL+nm[r%12]+(Math.floor(r/12)-1)+'.mp3');if(!res.ok)return;SB[r]=await a.decodeAudioData(await res.arrayBuffer())}catch(e){}}));return sLoad}
 function salFor(m){let best=null;for(const r in SB)if(best==null||Math.abs(r-m)<Math.abs(best-m))best=+r;return best!=null&&Math.abs(best-m)<=2?best:null}
-function tone(m,at=0,len=.9,g=.22){const a=ac();loadPiano();loadSal();const r=salFor(m),B=r!=null?SB[r]:PB[m];if(B){const t=a.currentTime+at+.02,s=a.createBufferSource(),v=a.createGain();s.buffer=B;if(r!=null)s.playbackRate.value=2**((m-r)/12);s.connect(v).connect(a.destination);const k=g*(r!=null?2.2:1.5),end=t+Math.max(len,.5)+.35;v.gain.setValueAtTime(k,t);v.gain.setValueAtTime(k,end-.35);v.gain.linearRampToValueAtTime(0,end);s.start(t);s.stop(end);playing.push(s);return}return synth(m,at,len,g)}
-function synth(m,at=0,len=.9,g=.22){const a=ac(),t=a.currentTime+at+.02,v=a.createGain();v.connect(a.destination);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.02);v.gain.exponentialRampToValueAtTime(g*.5,t+len*.6);v.gain.linearRampToValueAtTime(0,t+len);[[1,1,'sine'],[2,.35,'sine'],[3,.12,'sine']].forEach(([k,w,ty])=>{const o=a.createOscillator(),q=a.createGain();o.type=ty;o.frequency.value=hz(m)*k;q.gain.value=w;o.connect(q).connect(v);o.start(t);o.stop(t+len);playing.push(o)})}
+function tone(m,at=0,len=.9,g=.22){if($('#inst').value==='sine')return synth(m,at,len,g,true);const a=ac();loadPiano();loadSal();const r=salFor(m),B=r!=null?SB[r]:PB[m];if(B){const t=a.currentTime+at+.02,s=a.createBufferSource(),v=a.createGain();s.buffer=B;if(r!=null)s.playbackRate.value=2**((m-r)/12);s.connect(v).connect(a.destination);const k=g*(r!=null?2.2:1.5),end=t+Math.max(len,.5)+.35;v.gain.setValueAtTime(k,t);v.gain.setValueAtTime(k,end-.35);v.gain.linearRampToValueAtTime(0,end);s.start(t);s.stop(end);playing.push(s);return}return synth(m,at,len,g)}
+function synth(m,at=0,len=.9,g=.22,pure=false){const a=ac(),t=a.currentTime+at+.02,v=a.createGain();v.connect(a.destination);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.02);v.gain.exponentialRampToValueAtTime(g*.5,t+len*.6);v.gain.linearRampToValueAtTime(0,t+len);(pure?[[1,1.3,'sine']]:[[1,1,'sine'],[2,.35,'sine'],[3,.12,'sine']]).forEach(([k,w,ty])=>{const o=a.createOscillator(),q=a.createGain();o.type=ty;o.frequency.value=hz(m)*k;q.gain.value=w;o.connect(q).connect(v);o.start(t);o.stop(t+len);playing.push(o)})}
 const seq=(ms,len=.7)=>ms.forEach((m,i)=>tone(m,i*len,len*1.05));const wait=s=>new Promise(r=>setTimeout(r,s*1000));
 // ---- microphone
 let mic=null,buf=null;async function startMic(){if(mic)return true;ac();if(!navigator.mediaDevices?.getUserMedia)return false;try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}),a=ac(),an=a.createAnalyser();an.fftSize=4096;a.createMediaStreamSource(st).connect(an);mic={st,an};buf=new Float32Array(4096);V.trace=[];V.ex=false;return true}catch(e){return false}}
@@ -325,7 +326,8 @@ const TASKS=[
 {id:'iv',n:'Intervals',k:'ear',teach:'How far apart are the two notes? A fifth opens like a fanfare; an octave is the same note higher.'},
 {id:'mm',n:'Major or minor?',k:'ear',teach:'Major chords sound bright. Minor chords sound darker. Trust your first reaction.'}];
 const V={trace:[],ex:true,now:null,task:null,q:null,res:null,run:0,msg:'',target:null};
-const base=()=>+$('#voice').value;try{$('#voice').value=localStorage.getItem('sp-voice')||'53'}catch(e){}
+const base=()=>+$('#voice').value;try{$('#voice').value=localStorage.getItem('sp-voice')||'53'}catch(e){}try{$('#inst').value=localStorage.getItem('sp-inst')||'piano'}catch(e){}
+$('#inst').onchange=()=>{try{localStorage.setItem('sp-inst',$('#inst').value)}catch(e){}hush();tone(root())};
 // the voice setting moves targets by whole octaves only, so a C is always a C
 const root=()=>base()===48?48:60,view=()=>[base()===48?45:57,base()===48?65:77];
 function seed(){V.ex=true;V.trace=[];const R0=root();[0,2,4,5,7].forEach((s,i)=>{for(let k=0;k<70;k++)V.trace.push({t:i*1.4+k*.02,m:R0+s+(k<10?-(10-k)*.12:0)+.12*Math.sin(k*.33)+(i===3?-.22:0)})});V.span=7}
