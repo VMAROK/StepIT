@@ -110,6 +110,31 @@ th{color:var(--dim);font-size:14px}
 .figs b{display:block;font-weight:300;font-size:clamp(34px,5vw,52px);line-height:1.1;letter-spacing:-.03em}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 footer{border-top:1px solid var(--line);padding-block:22px}
+.seg{display:inline-flex;background:var(--p);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:22px;gap:2px}
+.seg a{color:var(--dim);text-decoration:none;padding:9px 18px;border-radius:999px;white-space:nowrap;min-height:40px;display:flex;align-items:center}
+.seg a[aria-selected=true]{background:var(--ink);color:#0b0c0c;font-weight:600}
+.quizzes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.qz{padding:20px;display:flex;flex-direction:column;gap:12px;min-height:230px}
+.qz h2{margin:0}
+.qz .gr{font-weight:300;font-size:44px;line-height:1;letter-spacing:-.03em}
+.qz .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:12px}
+.qbox{padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:22px}
+.dots{display:flex;gap:6px}
+.dots i{flex:1;height:6px;border-radius:9px;background:var(--p2)}
+.dots .ok{background:var(--you)}.dots .no{background:var(--bad)}.dots .now{background:var(--ink)}
+.play{width:112px;height:112px;border-radius:50%;font-size:15px;flex-direction:column;gap:4px;align-self:center;background:var(--ink);color:#0b0c0c;border-color:var(--ink);font-weight:600}
+.play svg{width:30px;height:30px}
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+.ans button{border-radius:12px;min-height:64px;font-size:18px}
+.ans .r{border-color:var(--you);color:var(--you);opacity:1}.ans .w{border-color:var(--bad);color:var(--bad);opacity:1}
+.ans kbd{font:inherit;font-size:13px;color:var(--dim);margin-left:4px}
+.fb{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;min-height:48px}
+.side{padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.side ol{margin:0;padding-left:22px;display:grid;gap:6px}
+@media(hover:none){.ans kbd,.kb{display:none}}
+@media(max-width:860px){.quiz{grid-template-columns:1fr}}
+@media(max-width:600px){.seg{display:flex}.seg a{flex:1;justify-content:center;padding-inline:8px}.play{width:96px;height:96px}.qz{min-height:0}}
 @media(max-width:1020px){.floor{grid-template-columns:1fr 1fr}.score{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:14px 28px}.score .tip,.score .go{grid-column:1/-1}.sing{grid-template-columns:1fr}.mk{grid-column:1/-1}}
 @media(max-width:600px){main{padding-top:16px}nav a{padding-inline:8px}.brand{font-size:17px}.floor{gap:8px}.stage>.hd{flex-wrap:wrap;padding:8px 10px}.stage .hd .row button,.stage .hd .row .btn{font-size:14px;padding-inline:10px}.tr span{display:none}.big{font-size:64px}.score{grid-template-columns:1fr}.two{grid-template-columns:1fr}.lane{height:250px}.read{padding:12px 14px;gap:6px 14px}.figs{gap:8px}.figs .panel{padding:12px}.keys{height:80px}.keys .w{font-size:0}.msg{padding:10px;font-size:14px;gap:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -134,11 +159,17 @@ footer{border-top:1px solid var(--line);padding-block:22px}
  <div class="blk"><h2 id="ythead">Learn it from a real dancer</h2><form class="imp" id="yt"><input id="yturl" type="url" placeholder="Paste a YouTube link" aria-label="YouTube link" required><button class="main">Import tutorial</button></form><p id="yterr" class="small" style="color:var(--bad);margin:8px 0" role="status"></p><div class="lst" id="ytlist"></div></div>
 </section>
 <section id="v-sing" hidden>
+ <div class="seg" role="tablist" aria-label="Singing"><a href="#sing" role="tab" aria-selected="true">Sing a note</a><a href="#ear" role="tab" aria-selected="false">Ear training</a></div>
  <div class="top"><h1>Sing a note</h1><div class="row"><span class="row"><label for="inst" class="dim">Sound</label><select id="inst"><option value="piano">Grand piano</option><option value="sine">Sine wave</option></select></span><span class="row"><label for="voice" class="dim">My voice</label><select id="voice"><option value="48">Low</option><option value="53">Middle</option><option value="60">High</option></select></span></div></div>
  <div class="sing"><div class="panel"><div class="class" id="class"></div>
   <div class="read"><div class="note" id="note">C</div><div><div class="gauge" aria-hidden="true"><i id="ndl"></i></div><div class="gl"><span>Flat</span><span>In tune</span><span>Sharp</span></div><p id="cents" role="status"></p></div></div>
   <div class="lane"><canvas id="lane" aria-label="Your pitch over time"></canvas></div><div class="keys" id="keys" aria-label="Piano"></div></div>
   <div class="panel tasks" id="tasks"></div></div>
+</section>
+<section id="v-ear" hidden>
+ <div class="seg" role="tablist" aria-label="Singing"><a href="#sing" role="tab" aria-selected="false">Sing a note</a><a href="#ear" role="tab" aria-selected="true">Ear training</a></div>
+ <div class="top"><h1>Ear training</h1><div class="row"><span class="row"><label for="inst2" class="dim">Sound</label><select id="inst2"><option value="piano">Grand piano</option><option value="sine">Sine wave</option></select></span></div></div>
+ <div id="ear"></div>
 </section>
 <section id="v-grades" hidden></section>
 </main>
@@ -151,7 +182,7 @@ DB.g=DB.g||{};DB.yt=DB.yt||[];
 const save=()=>{try{localStorage.setItem('stepandpitch',JSON.stringify(DB))}catch(e){}};
 const letter=s=>s>=97?'A+':s>=90?'A':s>=80?'B':s>=70?'C':s>=60?'D':'F';
 function record(id,name,kind,s){const o=DB.g[id]||{name,kind,best:0,n:0};o.n++;o.last=s;o.best=Math.max(o.best,s);DB.g[id]=o;save()}
-function route(){let h=location.hash.slice(1);if(!['dance','sing','grades'].includes(h))h='dance';for(const v of['dance','sing','grades'])$('#v-'+v).hidden=v!==h;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));window.VIEW=h;if(h!=='sing')window.stopMic&&stopMic();if(h!=='dance')window.stopDance&&stopDance();if(h==='grades')drawGrades();if(h==='sing'&&window.drawTasks)drawTasks();scrollTo(0,0)}
+function route(){let h=location.hash.slice(1);if(!['dance','sing','ear','grades'].includes(h))h='dance';for(const v of['dance','sing','ear','grades'])$('#v-'+v).hidden=v!==h;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(h==='ear'?'sing':h)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));window.VIEW=h;if(h!=='sing')window.stopMic&&stopMic();if(h!=='dance')window.stopDance&&stopDance();if(h==='grades')drawGrades();if(h==='sing'&&window.drawTasks)drawTasks();if(h==='ear'&&window.drawEar)drawEar();scrollTo(0,0)}
 function drawGrades(){const L=k=>Object.values(DB.g).filter(o=>o.kind===k),all=Object.values(DB.g),avg=a=>a.length?letter(Math.round(a.reduce((s,o)=>s+o.best,0)/a.length)):'–';
 const tbl=(k,t,e,h)=>`<div><h2>${t}</h2>${L(k).length?`<table><tr><th>Name</th><th>Tries</th><th>Last</th><th>Best</th></tr>${L(k).sort((a,b)=>a.best-b.best).map(o=>`<tr><td>${esc(o.name)}</td><td>${+o.n}</td><td>${+o.last}</td><td>${letter(o.best)} ${+o.best}</td></tr>`).join('')}</table>`:`<p class="dim" style="margin-bottom:14px">${e}</p><a class="btn" href="#${h}">Start one</a>`}</div>`;
 $('#v-grades').innerHTML=`<div class="top"><h1>Your grades</h1>${all.length?'<button class="quiet" id="wipe">Erase grades</button>':''}</div><div class="figs"><div class="panel">Dance<b>${avg(L('dance'))}</b></div><div class="panel">Singing<b>${avg(L('sing'))}</b></div><div class="panel">Ear<b>${avg(L('ear'))}</b></div></div><div class="two">${tbl('dance','Dances','No dances graded yet. Mark your video and save the score.','dance')}<div style="display:grid;gap:32px;align-content:start">${tbl('sing','Singing','No singing assignments finished yet.','sing')}${tbl('ear','Ear training','No ear training finished yet.','sing')}</div></div>`;
@@ -298,7 +329,7 @@ let AC=null;const ac=()=>{if(!AC){try{if(navigator.audioSession)navigator.audioS
 // So on every tap or key press, wake the audio and keep a silent media track running.
 let unlocked=false;const SILENT='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAAAA';
 function unlock(){const a=ac();if(!unlocked){try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}try{const el=new Audio(SILENT);el.loop=true;el.setAttribute('playsinline','');el.play().then(()=>unlocked=true).catch(()=>{})}catch(e){}}}
-['touchend','click','keydown'].forEach(ev=>addEventListener(ev,()=>{if(window.VIEW==='sing')unlock()},{capture:true,passive:true}));
+['touchend','click','keydown'].forEach(ev=>addEventListener(ev,()=>{if(window.VIEW==='sing'||window.VIEW==='ear')unlock()},{capture:true,passive:true}));
 let playing=[];function hush(){playing.forEach(o=>{try{o.stop()}catch(e){}});playing=[]}
 // real piano: grand piano samples, one recording per key, decoded on first use
 const PB={};let pLoad=null;function loadPiano(){if(pLoad)return pLoad;const a=ac();pLoad=Promise.all(Object.entries(PIANO).map(async([m,b])=>{try{const u=Uint8Array.from(atob(b),c=>c.charCodeAt(0));PB[m]=await a.decodeAudioData(u.buffer)}catch(e){}}));return pLoad}
@@ -332,7 +363,7 @@ const TASKS=[
 {id:'mm',n:'Major or minor?',k:'ear',teach:'Major chords sound bright. Minor chords sound darker. Trust your first reaction.'}];
 const V={trace:[],ex:true,now:null,task:null,q:null,res:null,run:0,msg:'',target:null};
 const base=()=>+$('#voice').value;try{$('#voice').value=localStorage.getItem('sp-voice')||'53'}catch(e){}try{$('#inst').value=localStorage.getItem('sp-inst')||'piano'}catch(e){}
-$('#inst').onchange=()=>{try{localStorage.setItem('sp-inst',$('#inst').value)}catch(e){}hush();tone(root())};
+$('#inst').onchange=()=>{try{$('#inst2').value=$('#inst').value}catch(e){}try{localStorage.setItem('sp-inst',$('#inst').value)}catch(e){}hush();tone(root())};
 // the voice setting moves targets by whole octaves only, so a C is always a C
 const root=()=>base()===48?48:60,view=()=>[base()===48?45:57,base()===48?65:77];
 function seed(){V.ex=true;V.trace=[];const R0=root();[0,2,4,5,7].forEach((s,i)=>{for(let k=0;k<70;k++)V.trace.push({t:i*1.4+k*.02,m:R0+s+(k<10?-(10-k)*.12:0)+.12*Math.sin(k*.33)+(i===3?-.22:0)})});V.span=7}
@@ -352,7 +383,7 @@ else{let shift=null;const T=V.task;if(T.oct)shift=Math.round((med_(sg[0])-V.tg[0
 const pick=a=>a[Math.floor(Math.random()*a.length)];function newEar(){V.q={i:0,right:0,n:8,ans:null};ask()}
 function ask(){const q=V.q,b=root()+Math.floor(Math.random()*8),id=V.task.id;q.ans=null;if(id==='hl'){const g=[7,5,4,3,2,2,1,1][q.i],up=Math.random()<.5;q.opts=['Higher','Lower'];q.a=up?0:1;q.p=()=>seq([b+5,b+5+(up?g:-g)])}if(id==='nm'){const s=[0,2,4,5,7,9,11],k=Math.floor(Math.random()*7);q.opts=['C','D','E','F','G','A','B'];q.a=k;q.p=()=>seq([root(),root()+s[k]],.95)}if(id==='iv'){const s=[2,4,5,7,12],k=Math.floor(Math.random()*5);q.opts=['Second','Major third','Fourth','Fifth','Octave'];q.a=k;q.p=()=>seq([b,b+s[k]],.8)}if(id==='mm'){const k=Math.floor(Math.random()*2);q.opts=['Major','Minor'];q.a=k;q.p=()=>[0,k?3:4,7].forEach(x=>tone(b+x,0,1.6,.12))}}
 // ---- interface
-function drawTasks(){const li=k=>TASKS.filter(t=>t.k===k).map(t=>{const g=DB.g['s:'+t.id];return`<button data-t="${t.id}" aria-pressed="${V.task===t}"><span>${t.n}</span><b>${g?letter(g.best):''}</b></button>`}).join('');$('#tasks').innerHTML=`<h2>Singing assignments</h2>${li('sing')}<h2>Ear training</h2>${li('ear')}`}
+function drawTasks(){const li=k=>TASKS.filter(t=>t.k===k).map(t=>{const g=DB.g['s:'+t.id];return`<button data-t="${t.id}" aria-pressed="${V.task===t}"><span>${t.n}</span><b>${g?letter(g.best):''}</b></button>`}).join('');$('#tasks').innerHTML=`<h2>Singing assignments</h2>${li('sing')}<a class="btn quiet" href="#ear" style="margin:8px 6px 12px;justify-content:flex-start">Ear training quizzes</a>`}
 function drawClass(){const T=V.task,c=$('#class'),up='<label class="btn'+(HOSTED?' main':'')+'">Upload a recording<input id="fA" type="file" accept="audio/*,video/*" hidden></label>',m=V.msg?`<p role="status">${esc(V.msg)}</p>`:HOSTED&&!(V.res&&V.res.done)?`<p class="small dim">Record yourself with your phone or computer, then upload it. To sing live, open the downloaded version of this app.</p>`:'';let h='';
 if(!T)h=`<p class="dim">Sing anything and see which note you hit. Pick an assignment when you want to be graded.</p><div class="row">${mic?'<button data-s="stop">Stop listening</button>':HOSTED?'':'<button class="main" data-s="free">Start singing</button>'}${up}</div>${m}`;
 else if(T.k==='ear'){const q=V.q;h=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">${T.n}</h2><button class="quiet" data-s="close">Back to free singing</button></div>`;if(q.over){const s=Math.round(q.right/q.n*100);h+=`<div class="res"><div class="big">${letter(s)}</div><div><p>${q.right} of ${q.n} right.</p><p class="dim">${s>=90?'Excellent ears. Move on to the next one.':s>=70?'Solid. Run it again tomorrow and aim for an A.':'Slow down and replay each question before you answer.'}</p></div></div><div class="row"><button class="main" data-s="again">Try again</button></div>`}else h+=`<p class="dim">${T.teach}</p><p>Question ${q.i+1} of ${q.n}</p><div class="row"><button class="main" data-s="hear">Play it</button>${q.opts.map((o,i)=>`<button data-o="${i}" ${q.ans!=null?'disabled':''} style="${q.ans!=null&&i===q.a?'border-color:var(--you);color:var(--you);opacity:1':q.ans===i?'border-color:var(--bad);color:var(--bad);opacity:1':''}">${o}</button>`).join('')}</div>${q.ans!=null?`<div class="row"><p>${q.ans===q.a?'Correct.':'It was '+q.opts[q.a].toLowerCase().replace(/^([a-g])$/,x=>x.toUpperCase())+'.'}</p><button data-s="nextq">${q.i+1<q.n?'Next question':'See my grade'}</button></div>`:''}`}
@@ -372,6 +403,37 @@ const t1=mic?now:(V.span||7),t0=mic?now-8:0;c.lineCap=c.lineJoin='round';c.lineW
 if(V.ex){c.fillStyle='#a5aaa7';c.textAlign='right';c.fillText('Example: a five-note climb, flat on F',W-14,H-18);c.textAlign='left'}}
 seed();keys();show(root()+4.04);drawTasks();drawClass();
 loadMove('Breaking',0);route();requestAnimationFrame(loop);
+</script>
+<script>
+// ---- ear training: its own section, eight questions per quiz, graded
+const EAR=[
+{id:'hl',n:'Higher or lower',lv:'Start here',teach:'Two notes play. Is the second one higher or lower? The gap shrinks as you go, down to a single half step.'},
+{id:'nm',n:'Name the note',lv:'Core skill',teach:'You hear C, then a mystery note. Sing up from C in your head until you reach it.'},
+{id:'iv',n:'Intervals',lv:'Core skill',teach:'How far apart are the two notes? A fifth opens like a fanfare; an octave is the same note, higher.'},
+{id:'mm',n:'Major or minor',lv:'Start here',teach:'A chord plays. Major sounds bright and settled. Minor sounds darker, a little sad.'}];
+const E={id:null,q:null};
+const IV=[['Second',2,'Happy Birthday, first two notes'],['Major third',4,'Oh When the Saints'],['Fourth',5,'Here Comes the Bride'],['Fifth',7,'Twinkle Twinkle, first leap'],['Octave',12,'Somewhere Over the Rainbow']];
+function earQ(id,i){const b=root()+Math.floor(Math.random()*8),Q={};
+if(id==='hl'){const g=[7,5,4,3,2,2,1,1][i],up=Math.random()<.5;Q.opts=['Higher','Lower'];Q.a=up?0:1;Q.notes=[b+5,b+5+(up?g:-g)];Q.p=()=>seq(Q.notes);Q.why=`It went ${up?'up':'down'} ${g===1?'a half step':g+' half steps'}, from ${nname(Q.notes[0])} to ${nname(Q.notes[1])}.`}
+if(id==='nm'){const s=[0,2,4,5,7,9,11],k=Math.floor(Math.random()*7);Q.opts=['C','D','E','F','G','A','B'];Q.a=k;Q.notes=[root(),root()+s[k]];Q.p=()=>seq(Q.notes,.95);Q.why=`The second note was ${Q.opts[k]}, ${s[k]} half steps above C.`}
+if(id==='iv'){const k=Math.floor(Math.random()*IV.length);Q.opts=IV.map(x=>x[0]);Q.a=k;Q.notes=[b,b+IV[k][1]];Q.p=()=>seq(Q.notes,.8);Q.why=`A ${IV[k][0].toLowerCase()} is ${IV[k][1]} half steps. Think: ${IV[k][2]}.`}
+if(id==='mm'){const k=Math.floor(Math.random()*2);Q.opts=['Major','Minor'];Q.a=k;Q.notes=[b,b+(k?3:4),b+7];Q.p=()=>{Q.notes.forEach(x=>tone(x,0,1.6,.12));Q.notes.forEach((x,j)=>tone(x,1.9+j*.45,.6,.16))};Q.why=`${nname(b)} ${k?'minor':'major'}: ${Q.notes.map(nname).join(', ')}. The middle note decides it.`}
+return Q}
+const earSay=x=>/^[A-G]$/.test(x)?x:x.toLowerCase();
+function earStart(id){hush();E.id=id;E.q={i:0,n:8,log:[],cur:earQ(id,0),ans:null,over:false};drawEar();setTimeout(()=>{unlock();E.q.cur.p()},150)}
+function earAnswer(k){const q=E.q;if(!q||q.over||q.ans!=null)return;q.ans=k;q.log.push({ok:k===q.cur.a,you:q.cur.opts[k],right:q.cur.opts[q.cur.a],why:q.cur.why});drawEar();const f=$('#ear [data-e=next]');if(f)f.focus({preventScroll:true})}
+function earNext(){const q=E.q;hush();if(q.i+1>=q.n){q.over=true;const s=Math.round(q.log.filter(x=>x.ok).length/q.n*100);record('s:'+E.id,EAR.find(x=>x.id===E.id).n,'ear',s);q.s=s;drawEar();return}q.i++;q.cur=earQ(E.id,q.i);q.ans=null;drawEar();q.cur.p()}
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+function drawEar(){const el=$('#ear');try{$('#inst2').value=$('#inst').value}catch(e){}
+if(!E.id){el.innerHTML=`<div class="quizzes">${EAR.map(t=>{const g=DB.g['s:'+t.id];return`<div class="panel qz"><p class="small dim">${t.lv}</p><h2>${t.n}</h2><p class="dim">${t.teach}</p><div class="ft"><div>${g?`<div class="gr">${letter(g.best)}</div><p class="small dim">Best ${g.best}, ${g.n} ${g.n===1?'try':'tries'}</p>`:'<p class="small dim">Not tried yet</p>'}</div><button class="main" data-e="start" data-id="${t.id}">Start</button></div></div>`}).join('')}</div>`;return}
+const T=EAR.find(x=>x.id===E.id),q=E.q,dots=`<div class="dots" aria-hidden="true">${Array.from({length:q.n},(_,i)=>`<i class="${q.log[i]?(q.log[i].ok?'ok':'no'):i===q.i&&!q.over?'now':''}"></i>`).join('')}</div>`,right=q.log.filter(x=>x.ok).length;let main;
+if(q.over){const miss=q.log.filter(x=>!x.ok);main=`${dots}<div class="res"><div class="big">${letter(q.s)}</div><div><p style="font-size:20px">${right} of ${q.n} right</p><p class="dim">${q.s>=90?'Excellent ears. Try a harder quiz.':q.s>=70?'Solid. Run it again tomorrow and aim for an A.':'Slow down: replay each question as many times as you like before answering.'}</p></div></div>${miss.length?`<div><p class="small dim" style="margin-bottom:8px">What you missed</p><ol>${miss.map(x=>`<li>You said ${earSay(x.you)}. ${esc(x.why)}</li>`).join('')}</ol></div>`:''}<div class="row"><button class="main" data-e="start" data-id="${T.id}">Try again</button><button data-e="start" data-id="${EAR[(EAR.indexOf(T)+1)%EAR.length].id}">Next quiz</button><button class="quiet" data-e="home">All quizzes</button></div>`}
+else{const c=q.cur,last=q.log[q.i];main=`${dots}<p class="dim">Question ${q.i+1} of ${q.n}</p><button class="play" data-e="play" aria-label="Play the question again">${PLAY}Replay</button><div class="ans" role="group" aria-label="Your answer">${c.opts.map((o,i)=>`<button data-e="ans" data-k="${i}" ${q.ans!=null?'disabled':''} class="${q.ans!=null&&i===c.a?'r':q.ans===i?'w':''}">${o}<kbd>${i+1}</kbd></button>`).join('')}</div><div class="fb" role="status">${last?`<div><p style="font-size:18px;color:${last.ok?'var(--you)':'var(--bad)'}">${last.ok?'Correct':'Not quite'}</p><p class="small dim">${esc(c.why)}</p></div><div class="row"><button data-e="hearagain">Hear it again</button><button class="main" data-e="next">${q.i+1<q.n?'Next question':'See my grade'}</button></div>`:'<p class="small dim kb">Press a number key to answer, or the space bar to replay.</p>'}</div>`}
+el.innerHTML=`<div class="quiz"><div class="panel qbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${T.n}</h2><button class="quiet" data-e="home">All quizzes</button></div>${main}</div><aside class="panel side"><div><p class="small dim">Score so far</p><div class="big">${right}<span class="dim" style="font-size:.45em"> / ${q.log.length||0}</span></div></div><p class="dim">${T.teach}</p>${E.id==='iv'?`<div><p class="small dim" style="margin-bottom:6px">Songs that start with each one</p>${IV.map(x=>`<p class="small">${x[0]}: ${x[2]}</p>`).join('')}</div>`:''}</aside></div>`}
+$('#ear').addEventListener('pointerdown',()=>{loadPiano();loadSal()},{once:true});
+$('#ear').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;unlock();const d=b.dataset;({start(){earStart(d.id)},home(){hush();E.id=null;drawEar()},play(){hush();E.q.cur.p()},hearagain(){hush();E.q.cur.p()},ans(){earAnswer(+d.k)},next:earNext})[d.e]?.()});
+addEventListener('keydown',e=>{if(window.VIEW!=='ear'||!E.id||E.q.over||e.target.closest('select,input'))return;const n=+e.key;if(n>=1&&n<=E.q.cur.opts.length&&E.q.ans==null){unlock();earAnswer(n-1)}else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();unlock();hush();E.q.cur.p()}});
+$('#inst2').onchange=()=>{$('#inst').value=$('#inst2').value;$('#inst').onchange()};
 </script>
 
 </body></html>
